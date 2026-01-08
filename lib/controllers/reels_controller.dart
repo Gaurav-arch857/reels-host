@@ -42,7 +42,7 @@ class ReelsController extends GetxController {
       c.initialize().then((_) {
         c.setLooping(true);
         if (i == 0) {
-          c.play(); // first reel auto-plays
+          c.play(); 
         }
         update();
       });
@@ -62,7 +62,7 @@ class ReelsController extends GetxController {
     if (ctrl.value.isInitialized) {
       ctrl.play();
     } else {
-      // play() is queued and will start after initialize()
+     
       ctrl.play();
     }
 

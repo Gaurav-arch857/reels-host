@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import '../widgets/reels_actions.dart';
+import '../widgets/expandable_caption.dart';
 
 class VideoScreen extends StatefulWidget {
   final Map<String, dynamic> reel;
+  final VideoPlayerController controller;
 
-  const VideoScreen({super.key, required this.reel});
+  const VideoScreen({
+    super.key,
+    required this.reel,
+    required this.controller,
+  });
 
   @override
   State<VideoScreen> createState() => _VideoScreenState();
 }
 
 class _VideoScreenState extends State<VideoScreen> {
-  late VideoPlayerController _controller;
-  bool ready = false;
   bool isPlaying = true;
   bool muted = false;
   bool liked = false;
@@ -24,44 +28,23 @@ class _VideoScreenState extends State<VideoScreen> {
   void initState() {
     super.initState();
     likesCount = widget.reel["likes"] as int;
-    final url = widget.reel["url"] as String;
-    _controller = VideoPlayerController.networkUrl(Uri.parse(url));
-    _controller.initialize().then((_) {
-      _controller.setLooping(true);
-      _controller.setVolume(1.0);
-      _controller.play();
-      if (mounted) {
-        setState(() {
-          ready = true;
-          isPlaying = true;
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 
   void togglePlay() {
-    if (!ready) return;
     setState(() {
       if (isPlaying) {
-        _controller.pause();
+        widget.controller.pause();
       } else {
-        _controller.play();
+        widget.controller.play();
       }
       isPlaying = !isPlaying;
     });
   }
 
   void toggleSound() {
-    if (!ready) return;
     setState(() {
       muted = !muted;
-      _controller.setVolume(muted ? 0.0 : 1.0);
+      widget.controller.setVolume(muted ? 0.0 : 1.0);
     });
   }
 
@@ -79,27 +62,16 @@ class _VideoScreenState extends State<VideoScreen> {
 
   void handleDoubleTap() {
     toggleLike();
-    setState(() {
-      showHeart = true;
-    });
+    setState(() => showHeart = true);
     Future.delayed(const Duration(milliseconds: 600), () {
       if (!mounted) return;
-      setState(() {
-        showHeart = false;
-      });
+      setState(() => showHeart = false);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!ready) {
-      return const Scaffold(
-        backgroundColor: Colors.black,
-        body: Center(child: CircularProgressIndicator(color: Colors.white)),
-      );
-    }
-
-    final isBuffering = _controller.value.isBuffering;
+    final isBuffering = widget.controller.value.isBuffering;
     final username = widget.reel["username"] as String;
     final caption = widget.reel["caption"] as String;
     final sound = widget.reel["sound"] as String;
@@ -116,36 +88,41 @@ class _VideoScreenState extends State<VideoScreen> {
               child: FittedBox(
                 fit: BoxFit.cover,
                 child: SizedBox(
-                  width: _controller.value.size.width,
-                  height: _controller.value.size.height,
-                  child: VideoPlayer(_controller),
+                  width: widget.controller.value.size.width,
+                  height: widget.controller.value.size.height,
+                  child: VideoPlayer(widget.controller),
                 ),
               ),
             ),
+
             if (isBuffering)
               const Center(
                 child: CircularProgressIndicator(color: Colors.white),
               ),
+
             if (!isPlaying && !isBuffering)
               const Center(
                 child: Icon(Icons.play_arrow, size: 80, color: Colors.white),
               ),
+
             if (showHeart)
               const Center(
                 child: Icon(Icons.favorite, size: 100, color: Colors.white),
               ),
+
             Positioned(
               right: 15,
-              bottom: 90,
+              bottom: 110,
               child: ReelsActions(
                 likes: likesCount,
                 liked: liked,
                 onLikeTap: toggleLike,
               ),
             ),
+
             Positioned(
               left: 15,
-              bottom: 90,
+              bottom: 110,
               child: IconButton(
                 icon: Icon(
                   muted ? Icons.volume_off : Icons.volume_up,
@@ -155,6 +132,7 @@ class _VideoScreenState extends State<VideoScreen> {
                 onPressed: toggleSound,
               ),
             ),
+
             Positioned(
               left: 0,
               right: 80,
@@ -191,30 +169,10 @@ class _VideoScreenState extends State<VideoScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white),
-                          ),
-                          child: const Text(
-                            "Follow",
-                            style: TextStyle(color: Colors.white, fontSize: 12),
-                          ),
-                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      caption,
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    ExpandableCaption(text: caption),
                     const SizedBox(height: 4),
                     Text(
                       "Sound: $sound",

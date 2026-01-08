@@ -33,28 +33,32 @@ class PostCard extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
+                  color: Colors.white,
                 ),
               ),
               const Spacer(),
-              const Icon(Icons.more_vert),
+              const Icon(Icons.more_vert, color: Colors.white),
             ],
           ),
         ),
         AspectRatio(
           aspectRatio: 4 / 5,
-          child: Image.network(imageUrl, fit: BoxFit.cover),
+          child: Image.network(
+            imageUrl,
+            fit: BoxFit.cover,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: const [
-              Icon(Icons.favorite_border, size: 26),
+              Icon(Icons.favorite_border, size: 26, color: Colors.white),
               SizedBox(width: 16),
-              Icon(Icons.mode_comment_outlined, size: 24),
+              Icon(Icons.mode_comment_outlined, size: 24, color: Colors.white),
               SizedBox(width: 16),
-              Icon(Icons.send_outlined, size: 24),
+              Icon(Icons.send_outlined, size: 24, color: Colors.white),
               Spacer(),
-              Icon(Icons.bookmark_border, size: 26),
+              Icon(Icons.bookmark_border, size: 26, color: Colors.white),
             ],
           ),
         ),
@@ -62,19 +66,27 @@ class PostCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: RichText(
             text: TextSpan(
-              style: const TextStyle(color: Colors.black, fontSize: 14),
+              style: const TextStyle(fontSize: 14),
               children: [
                 TextSpan(
                   text: username,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
                 const TextSpan(text: " "),
-                TextSpan(text: caption),
+                TextSpan(
+                  text: caption,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                  ),
+                ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
       ],
     );
   }
