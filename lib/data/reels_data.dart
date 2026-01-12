@@ -4,6 +4,7 @@ const String imgBase = "https://gaurav-arch857.github.io/reels-host/images";
 final List<Map<String, dynamic>> reelsData = [
   {
     "url": "$videoBase/r1.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 1",
     "sound": "Sound 1",
@@ -12,6 +13,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r2.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 2",
     "sound": "Sound 2",
@@ -20,6 +22,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r3.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 3",
     "sound": "Sound 3",
@@ -28,6 +31,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r4.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 4",
     "sound": "Sound 4",
@@ -36,6 +40,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r5.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 5",
     "sound": "Sound 5",
@@ -44,6 +49,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r6.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 6",
     "sound": "Sound 6",
@@ -52,6 +58,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r7.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 7",
     "sound": "Sound 7",
@@ -60,6 +67,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r8.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 8",
     "sound": "Sound 8",
@@ -68,6 +76,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r9.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 9",
     "sound": "Sound 9",
@@ -76,6 +85,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r10.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 10",
     "sound": "Sound 10",
@@ -84,6 +94,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r11.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 11",
     "sound": "Sound 11",
@@ -92,6 +103,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r12.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 12",
     "sound": "Sound 12",
@@ -100,6 +112,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r13.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 13",
     "sound": "Sound 13",
@@ -108,6 +121,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r14.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 14",
     "sound": "Sound 14",
@@ -116,6 +130,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r15.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 15",
     "sound": "Sound 15",
@@ -124,6 +139,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r16.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 16",
     "sound": "Sound 16",
@@ -132,6 +148,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r17.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 17",
     "sound": "Sound 17",
@@ -140,6 +157,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r18.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 18",
     "sound": "Sound 18",
@@ -148,6 +166,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r19.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 19",
     "sound": "Sound 19",
@@ -156,6 +175,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r20.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 20",
     "sound": "Sound 20",
@@ -164,6 +184,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r21.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 21",
     "sound": "Sound 21",
@@ -172,6 +193,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r22.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 22",
     "sound": "Sound 22",
@@ -180,6 +202,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r23.mp4",
+    "thumbnail": "$imgBase/kartik.jpg",
     "username": "Kartik",
     "caption": "Reel 23",
     "sound": "Sound 23",
@@ -188,6 +211,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r24.mp4",
+    "thumbnail": "$imgBase/xoodrip_logo.jpg",
     "username": "Xoodrip",
     "caption": "Reel 24",
     "sound": "Sound 24",
@@ -196,6 +220,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r25.mp4",
+    "thumbnail": "$imgBase/Gaurav.jpg",
     "username": "Gaurav",
     "caption": "Reel 25",
     "sound": "Sound 25",
@@ -204,6 +229,7 @@ final List<Map<String, dynamic>> reelsData = [
   },
   {
     "url": "$videoBase/r26.mp4",
+    "thumbnail": "$imgBase/divyansh.jpg",
     "username": "Divyansh",
     "caption": "Reel 26",
     "sound": "Sound 26",

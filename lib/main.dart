@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'views/screens/home_screen.dart';
 import 'views/screens/reels_screen.dart';
+import 'views/screens/explore_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,11 +17,29 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   int _currentIndex = 0;
+  int _reelsStartIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    ReelsScreen(),
-  ];
+  late final List<Widget> _screens;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _screens = [
+      const HomeScreen(),
+      ExploreScreen(
+        onReelSelected: (index) {
+          setState(() {
+            _reelsStartIndex = index;
+            _currentIndex = 2;
+          });
+        },
+      ),
+      ReelsScreen(
+        initialIndex: _reelsStartIndex,
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +51,6 @@ class _MyAppState extends State<MyApp> {
           children: [
             _screens[_currentIndex],
 
-           
             Positioned(
               bottom: 24,
               left: 0,
@@ -41,7 +59,10 @@ class _MyAppState extends State<MyApp> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(28),
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                    filter: ImageFilter.blur(
+                      sigmaX: 18,
+                      sigmaY: 18,
+                    ),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 28,
@@ -72,11 +93,21 @@ class _MyAppState extends State<MyApp> {
                           ),
                           const SizedBox(width: 28),
                           _NavIcon(
-                            icon: Icons.video_collection_rounded,
+                            icon: Icons.grid_view_rounded,
                             selected: _currentIndex == 1,
                             onTap: () {
                               setState(() {
                                 _currentIndex = 1;
+                              });
+                            },
+                          ),
+                          const SizedBox(width: 28),
+                          _NavIcon(
+                            icon: Icons.video_collection_rounded,
+                            selected: _currentIndex == 2,
+                            onTap: () {
+                              setState(() {
+                                _currentIndex = 2;
                               });
                             },
                           ),
